@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#2c3e50" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>خريطة أوروبا التعليمية | الأصول اللغوية والجغرافية</title>
+  <title id="page-title">خريطة أوروبا التعليمية | الأصول اللغوية والجغرافية</title>
   <style>
     :root {
       --bg-color: #f4f1ea;
@@ -20,436 +18,112 @@
       --slavic: #d35400;
       --border-radius: 12px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding-bottom: 40px;
-    }
-
-    header {
-      background: linear-gradient(135deg, #1e2b37 0%, #34495e 100%);
-      color: #fff;
-      padding: 20px 15px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-
-    header h1 {
-      font-size: 1.4rem;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      font-size: 0.88rem;
-      opacity: 0.9;
-    }
-
-    .nav-tabs {
-      display: flex;
-      justify-content: center;
-      background: #fff;
-      padding: 8px;
-      gap: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .tab-btn {
-      flex: 1;
-      max-width: 220px;
-      padding: 10px 15px;
-      border: none;
-      border-radius: 8px;
-      background: #eef0f2;
-      color: var(--text-main);
-      font-weight: bold;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 15px auto;
-      padding: 0 15px;
-    }
-
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .stat-card {
-      background: var(--card-bg);
-      padding: 12px;
-      border-radius: var(--border-radius);
-      text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      border-bottom: 4px solid var(--primary);
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-3px);
-    }
-
-    .stat-card .num {
-      font-size: 1.4rem;
-      font-weight: bold;
-      color: var(--primary);
-    }
-
-    .stat-card .label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 15px;
-      justify-content: center;
-    }
-
-    .filter-btn {
-      padding: 7px 14px;
-      border: 1px solid #dcdde1;
-      background: #fff;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-
-    .filter-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .map-wrapper {
-      background: #dfe6e9;
-      border: 2px solid #b2bec3;
-      border-radius: var(--border-radius);
-      padding: 10px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-      margin-bottom: 18px;
-    }
-
-    svg.europe-map {
-      width: 100%;
-      height: auto;
-      display: block;
-      max-height: 460px;
-      background: #cfe2f3;
-      border-radius: 8px;
-    }
-
-    .land-shape {
-      fill: #f7f3e8;
-      stroke: #8c7a5b;
-      stroke-width: 1.5;
-    }
-
-    .pin-group {
-      cursor: pointer;
-    }
-
-    .pin-label {
-      font-size: 11px;
-      font-weight: bold;
-      fill: #1e272e;
-      text-anchor: middle;
-      pointer-events: none;
-    }
-
-    .legend {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: 10px;
-      font-size: 0.85rem;
-      background: rgba(255,255,255,0.9);
-      padding: 8px;
-      border-radius: 8px;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .info-panel {
-      background: var(--card-bg);
-      padding: 18px;
-      border-radius: var(--border-radius);
-      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-      border-right: 5px solid var(--accent);
-      margin-bottom: 20px;
-    }
-
-    .info-panel h3 {
-      margin-bottom: 8px;
-      color: var(--primary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .badge {
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-size: 0.78rem;
-      color: #fff;
-      background: var(--primary);
-    }
-
-    .regions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
-    }
-
-    .region-card {
-      background: var(--card-bg);
-      padding: 14px;
-      border-radius: var(--border-radius);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      cursor: pointer;
-      border-top: 4px solid #ccc;
-      transition: 0.2s;
-    }
-
-    .region-card:hover {
-      box-shadow: 0 5px 14px rgba(0,0,0,0.1);
-    }
-
-    .region-card h4 {
-      margin-bottom: 5px;
-      font-size: 1rem;
-      color: var(--primary);
-    }
-
-    .region-card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .quiz-box {
-      background: var(--card-bg);
-      padding: 22px;
-      border-radius: var(--border-radius);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-      max-width: 650px;
-      margin: 0 auto;
-    }
-
-    .quiz-header {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 15px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      border-bottom: 1px solid #eee;
-      padding-bottom: 10px;
-    }
-
-    .question-text {
-      font-size: 1.15rem;
-      font-weight: bold;
-      margin-bottom: 18px;
-      color: var(--primary);
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .option-btn {
-      padding: 12px 15px;
-      text-align: right;
-      background: #f8f9fa;
-      border: 2px solid #e9ecef;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      background: #eef2f7;
-      border-color: #cbd5e1;
-    }
-
-    .option-btn.correct {
-      background: #d4edda;
-      border-color: #28a745;
-      color: #155724;
-      font-weight: bold;
-    }
-
-    .option-btn.wrong {
-      background: #f8d7da;
-      border-color: #dc3545;
-      color: #721c24;
-    }
-
-    .feedback {
-      margin-top: 15px;
-      padding: 12px;
-      border-radius: 8px;
-      background: #f1f5f9;
-      font-size: 0.9rem;
-      display: none;
-    }
-
-    .next-btn {
-      margin-top: 15px;
-      width: 100%;
-      padding: 12px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      display: none;
-    }
-
-    .result-screen {
-      text-align: center;
-      display: none;
-    }
-
-    .score-circle {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      font-weight: bold;
-      margin: 15px auto;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; padding-bottom: 40px; }
+    header { background: linear-gradient(135deg, #1e2b37 0%, #34495e 100%); color: #fff; padding: 15px 15px 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .lang-bar { display: flex; justify-content: flex-end; gap: 8px; max-width: 1000px; margin: 0 auto 10px; }
+    .lang-btn { padding: 5px 14px; border: 1px solid rgba(255,255,255,0.4); border-radius: 20px; background: rgba(255,255,255,0.1); color: #fff; font-size: 0.85rem; font-weight: bold; cursor: pointer; transition: 0.2s; }
+    .lang-btn.active { background: #fff; color: var(--primary); border-color: #fff; }
+    header h1 { font-size: 1.4rem; margin-bottom: 6px; }
+    header p { font-size: 0.88rem; opacity: 0.9; }
+    .nav-tabs { display: flex; justify-content: center; background: #fff; padding: 8px; gap: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+    .tab-btn { flex: 1; max-width: 220px; padding: 10px 15px; border: none; border-radius: 8px; background: #eef0f2; color: var(--text-main); font-weight: bold; font-size: 0.95rem; cursor: pointer; transition: all 0.2s ease; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .container { max-width: 1000px; margin: 15px auto; padding: 0 15px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .stat-card { background: var(--card-bg); padding: 12px; border-radius: var(--border-radius); text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-bottom: 4px solid var(--primary); cursor: pointer; transition: transform 0.2s; }
+    .stat-card:hover { transform: translateY(-3px); }
+    .stat-card .num { font-size: 1.4rem; font-weight: bold; color: var(--primary); }
+    .stat-card .label { font-size: 0.85rem; color: var(--text-muted); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; justify-content: center; }
+    .filter-btn { padding: 7px 14px; border: 1px solid #dcdde1; background: #fff; border-radius: 20px; font-size: 0.85rem; cursor: pointer; font-weight: 600; transition: 0.2s; }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .map-wrapper { background: #dfe6e9; border: 2px solid #b2bec3; border-radius: var(--border-radius); padding: 10px; position: relative; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 18px; }
+    svg.europe-map { width: 100%; height: auto; display: block; max-height: 460px; background: #cfe2f3; border-radius: 8px; }
+    .land-shape { fill: #f7f3e8; stroke: #8c7a5b; stroke-width: 1.5; }
+    .pin-group { cursor: pointer; }
+    .pin-label { font-size: 11px; font-weight: bold; fill: #1e272e; text-anchor: middle; pointer-events: none; }
+    .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 10px; font-size: 0.85rem; background: rgba(255,255,255,0.9); padding: 8px; border-radius: 8px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .info-panel { background: var(--card-bg); padding: 18px; border-radius: var(--border-radius); box-shadow: 0 3px 12px rgba(0,0,0,0.08); border-inline-start: 5px solid var(--accent); margin-bottom: 20px; }
+    .info-panel h3 { margin-bottom: 8px; color: var(--primary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .badge { padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; color: #fff; background: var(--primary); }
+    .regions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .region-card { background: var(--card-bg); padding: 14px; border-radius: var(--border-radius); box-shadow: 0 2px 6px rgba(0,0,0,0.05); cursor: pointer; border-top: 4px solid #ccc; transition: 0.2s; }
+    .region-card:hover { box-shadow: 0 5px 14px rgba(0,0,0,0.1); }
+    .region-card h4 { margin-bottom: 5px; font-size: 1rem; color: var(--primary); }
+    .region-card p { font-size: 0.85rem; color: var(--text-muted); }
+    .quiz-box { background: var(--card-bg); padding: 22px; border-radius: var(--border-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.08); max-width: 650px; margin: 0 auto; }
+    .quiz-header { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 0.9rem; color: var(--text-muted); border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .question-text { font-size: 1.15rem; font-weight: bold; margin-bottom: 18px; color: var(--primary); }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn { padding: 12px 15px; text-align: start; background: #f8f9fa; border: 2px solid #e9ecef; border-radius: 8px; font-size: 0.95rem; cursor: pointer; transition: 0.2s; }
+    .option-btn:hover:not(:disabled) { background: #eef2f7; border-color: #cbd5e1; }
+    .option-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; font-weight: bold; }
+    .option-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+    .feedback { margin-top: 15px; padding: 12px; border-radius: 8px; background: #f1f5f9; font-size: 0.9rem; display: none; }
+    .next-btn { margin-top: 15px; width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; display: none; }
+    .result-screen { text-align: center; display: none; }
+    .score-circle { width: 110px; height: 110px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold; margin: 15px auto; }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>خريطة أوروبا التعليمية (381 منطقة)</h1>
-    <p>التوزيع الجغرافي واللغوي والأقاليم التاريخية (البادئات: Br-, Bra-, Bri-, Bro-)</p>
+    <div class="lang-bar">
+      <button class="lang-btn active" id="btn-ar" onclick="setLanguage('ar')">العربية</button>
+      <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">English</button>
+    </div>
+    <h1 data-i18n="header_title">خريطة أوروبا التعليمية (381 منطقة)</h1>
+    <p data-i18n="header_sub">التوزيع الجغرافي واللغوي والأقاليم التاريخية (البادئات: Br-, Bra-, Bri-, Bro-)</p>
   </header>
 
   <div class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('map-tab', this)">🗺️ الخريطة التفاعلية</button>
-    <button class="tab-btn" onclick="switchTab('quiz-tab', this)">🧠 الاختبار التفاعلي</button>
+    <button class="tab-btn active" onclick="switchTab('map-tab', this)" data-i18n="tab_map">🗺️ الخريطة التفاعلية</button>
+    <button class="tab-btn" onclick="switchTab('quiz-tab', this)" data-i18n="tab_quiz">🧠 الاختبار التفاعلي</button>
   </div>
 
   <div class="container">
     <div id="map-tab" class="section active">
       <div class="stats-grid">
-        <div class="stat-card" style="border-color: #2980b9;">
-          <div class="num">133</div>
-          <div class="label">مناطق نهرية</div>
-        </div>
-        <div class="stat-card" style="border-color: #27ae60;">
-          <div class="num">112</div>
-          <div class="label">مناطق داخلية</div>
-        </div>
-        <div class="stat-card" style="border-color: #8e44ad;">
-          <div class="num">78</div>
-          <div class="label">مناطق جبلية</div>
-        </div>
-        <div class="stat-card" style="border-color: #16a085;">
-          <div class="num">43</div>
-          <div class="label">مناطق ساحلية</div>
-        </div>
-        <div class="stat-card" style="border-color: #d35400;">
-          <div class="num">15</div>
-          <div class="label">مناطق جزرية</div>
-        </div>
+        <div class="stat-card" style="border-color: #2980b9;"><div class="num">133</div><div class="label" data-i18n="stat_river">مناطق نهرية</div></div>
+        <div class="stat-card" style="border-color: #27ae60;"><div class="num">112</div><div class="label" data-i18n="stat_inland">مناطق داخلية</div></div>
+        <div class="stat-card" style="border-color: #8e44ad;"><div class="num">78</div><div class="label" data-i18n="stat_mountain">مناطق جبلية</div></div>
+        <div class="stat-card" style="border-color: #16a085;"><div class="num">43</div><div class="label" data-i18n="stat_coastal">مناطق ساحلية</div></div>
+        <div class="stat-card" style="border-color: #d35400;"><div class="num">15</div><div class="label" data-i18n="stat_island">مناطق جزرية</div></div>
       </div>
 
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterRegions('all', this)">الكل (8 أقاليم رئيسية)</button>
-        <button class="filter-btn" onclick="filterRegions('celtic', this)">🟢 أصول كلتية (Celtic)</button>
-        <button class="filter-btn" onclick="filterRegions('germanic', this)">🔵 أصول جرمانية (Germanic)</button>
-        <button class="filter-btn" onclick="filterRegions('slavic', this)">🟠 أصول سلافية (Slavic)</button>
+        <button class="filter-btn active" onclick="filterRegions('all', this)" data-i18n="filter_all">الكل (8 أقاليم رئيسية)</button>
+        <button class="filter-btn" onclick="filterRegions('celtic', this)" data-i18n="filter_celtic">🟢 أصول كلتية (Celtic)</button>
+        <button class="filter-btn" onclick="filterRegions('germanic', this)" data-i18n="filter_germanic">🔵 أصول جرمانية (Germanic)</button>
+        <button class="filter-btn" onclick="filterRegions('slavic', this)" data-i18n="filter_slavic">🟠 أصول سلافية (Slavic)</button>
       </div>
 
       <div class="map-wrapper">
-        <svg class="europe-map" viewBox="0 0 700 480" xmlns="http://www.w3.org/2000/svg">
-          <!-- بريطانيا وأيرلندا -->
+        <svg class="europe-map" viewBox="0 0 700 480" id="europe-svg">
           <path class="land-shape" d="M210,160 L235,155 L245,195 L255,225 L210,235 L205,210 L218,195 Z" />
           <path class="land-shape" d="M175,185 L195,180 L198,212 L172,215 Z" />
-          <!-- الدول الإسكندنافية -->
           <path class="land-shape" d="M330,45 L390,35 L425,75 L410,145 L365,155 L345,115 L325,95 Z" />
-          <!-- القارة الأوروبية -->
           <path class="land-shape" d="M185,345 L240,335 L260,310 L215,295 L220,275 L265,260 L305,230 L355,205 L420,195 L520,185 L580,240 L560,330 L490,365 L455,415 L430,410 L420,365 L370,355 L385,405 L360,415 L330,360 L285,355 L245,395 L180,395 Z" />
-          <!-- مجموعة النقاط التفاعلية -->
           <g id="map-pins"></g>
         </svg>
         <div class="legend">
-          <div class="legend-item"><span class="dot" style="background: #27ae60;"></span> أصول كلتية (Celtic)</div>
-          <div class="legend-item"><span class="dot" style="background: #2980b9;"></span> أصول جرمانية (Germanic)</div>
-          <div class="legend-item"><span class="dot" style="background: #d35400;"></span> أصول سلافية (Slavic)</div>
+          <div class="legend-item"><span class="dot" style="background: #27ae60;"></span> <span data-i18n="leg_celtic">أصول كلتية (Celtic)</span></div>
+          <div class="legend-item"><span class="dot" style="background: #2980b9;"></span> <span data-i18n="leg_germanic">أصول جرمانية (Germanic)</span></div>
+          <div class="legend-item"><span class="dot" style="background: #d35400;"></span> <span data-i18n="leg_slavic">أصول سلافية (Slavic)</span></div>
         </div>
       </div>
 
       <div class="info-panel" id="detail-panel">
         <h3>
-          <span id="detail-title">اختر إقليماً من الخريطة أو البطاقات أدناه</span>
-          <span class="badge" id="detail-badge">دليل تفاعلي</span>
+          <span id="detail-title" data-i18n="detail_init_title">اختر إقليماً من الخريطة أو البطاقات أدناه</span>
+          <span class="badge" id="detail-badge" data-i18n="detail_init_badge">دليل تفاعلي</span>
         </h3>
-        <p id="detail-desc">انقر على أي نقطة ملونة في الخريطة لاستكشاف أصل التسمية (Br-, Bra-, Bri-, Bro-)، والتصنيف الجغرافي، والدولة الحالية للإقليم.</p>
+        <p id="detail-desc" data-i18n="detail_init_desc">انقر على أي نقطة ملونة في الخريطة لاستكشاف أصل التسمية (Br-, Bra-, Bri-, Bro-)، والتصنيف الجغرافي، والدولة الحالية للإقليم.</p>
       </div>
 
       <div class="regions-grid" id="regions-container"></div>
@@ -465,131 +139,205 @@
           <div class="question-text" id="q-text"></div>
           <div class="options-list" id="q-options"></div>
           <div class="feedback" id="q-feedback"></div>
-          <button class="next-btn" id="q-next" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+          <button class="next-btn" id="q-next" onclick="nextQuestion()" data-i18n="btn_next">السؤال التالي ⬅️</button>
         </div>
 
         <div class="result-screen" id="quiz-result">
-          <h2>🎉 أحسنت! أنهيت الاختبار</h2>
+          <h2 data-i18n="res_title">🎉 أحسنت! أنهيت الاختبار</h2>
           <div class="score-circle" id="final-score">0/6</div>
           <p id="result-msg" style="margin-bottom: 20px; font-size: 1.05rem;"></p>
-          <button class="tab-btn active" onclick="restartQuiz()" style="max-width: 200px;">إعادة الاختبار 🔄</button>
+          <button class="tab-btn active" onclick="restartQuiz()" style="max-width: 200px;" data-i18n="btn_restart">إعادة الاختبار 🔄</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
+    const svgNS = document.getElementById('europe-svg').namespaceURI;
+
+    const uiText = {
+      ar: {
+        page_title: "خريطة أوروبا التعليمية | الأصول اللغوية والجغرافية",
+        header_title: "خريطة أوروبا التعليمية (381 منطقة)",
+        header_sub: "التوزيع الجغرافي واللغوي والأقاليم التاريخية (البادئات: Br-, Bra-, Bri-, Bro-)",
+        tab_map: "🗺️ الخريطة التفاعلية",
+        tab_quiz: "🧠 الاختبار التفاعلي",
+        stat_river: "مناطق نهرية",
+        stat_inland: "مناطق داخلية",
+        stat_mountain: "مناطق جبلية",
+        stat_coastal: "مناطق ساحلية",
+        stat_island: "مناطق جزرية",
+        filter_all: "الكل (8 أقاليم رئيسية)",
+        filter_celtic: "🟢 أصول كلتية (Celtic)",
+        filter_germanic: "🔵 أصول جرمانية (Germanic)",
+        filter_slavic: "🟠 أصول سلافية (Slavic)",
+        leg_celtic: "أصول كلتية (Celtic)",
+        leg_germanic: "أصول جرمانية (Germanic)",
+        leg_slavic: "أصول سلافية (Slavic)",
+        detail_init_title: "اختر إقليماً من الخريطة أو البطاقات أدناه",
+        detail_init_badge: "دليل تفاعلي",
+        detail_init_desc: "انقر على أي نقطة ملونة في الخريطة لاستكشاف أصل التسمية (Br-, Bra-, Bri-, Bro-)، والتصنيف الجغرافي، والدولة الحالية للإقليم.",
+        lbl_origin: "الأصل:",
+        lbl_country: "الدولة:",
+        lbl_nature: "الطبيعة:",
+        lbl_curr_country: "الدولة الحالية:",
+        lbl_geo_class: "التصنيف الجغرافي:",
+        btn_next: "السؤال التالي ⬅️",
+        btn_finish: "عرض النتيجة النهائية 🏆",
+        res_title: "🎉 أحسنت! أنهيت الاختبار",
+        btn_restart: "إعادة الاختبار 🔄"
+      },
+      en: {
+        page_title: "Educational Map of Europe | Linguistic & Geographic Origins",
+        header_title: "Educational Map of Europe (381 Regions)",
+        header_sub: "Geographic and Linguistic Distribution & Historical Regions (Prefixes: Br-, Bra-, Bri-, Bro-)",
+        tab_map: "🗺️ Interactive Map",
+        tab_quiz: "🧠 Interactive Quiz",
+        stat_river: "River Regions",
+        stat_inland: "Inland Regions",
+        stat_mountain: "Mountain Regions",
+        stat_coastal: "Coastal Regions",
+        stat_island: "Island Regions",
+        filter_all: "All (8 Main Regions)",
+        filter_celtic: "🟢 Celtic Origins",
+        filter_germanic: "🔵 Germanic Origins",
+        filter_slavic: "🟠 Slavic Origins",
+        leg_celtic: "Celtic Origins",
+        leg_germanic: "Germanic Origins",
+        leg_slavic: "Slavic Origins",
+        detail_init_title: "Select a region from the map or cards below",
+        detail_init_badge: "Interactive Guide",
+        detail_init_desc: "Click on any colored dot on the map to explore the origin of the name (Br-, Bra-, Bri-, Bro-), geographic classification, and current country of the region.",
+        lbl_origin: "Origin:",
+        lbl_country: "Country:",
+        lbl_nature: "Geography:",
+        lbl_curr_country: "Current Country:",
+        lbl_geo_class: "Geographic Classification:",
+        btn_next: "Next Question ➡️",
+        btn_finish: "Show Final Score 🏆",
+        res_title: "🎉 Well Done! You Finished the Quiz",
+        btn_restart: "Restart Quiz 🔄"
+      }
+    };
+
     const regionsData = [
-      {
-        id: 1,
-        name: "بريتانيا (Brittany)",
-        prefix: "Bri-",
-        origin: "celtic",
-        originLabel: "أصول كلتية",
-        geoType: "ساحلية وشبه جزيرة",
-        country: "فرنسا",
-        x: 235, y: 278,
-        desc: "إقليم تاريخي في شمال غرب فرنسا، اشتق اسمه من البريثونيين الكلتيين الذين هاجروا من بريطانيا العظمى في العصور الوسطى المبكرة."
+      { id: 1, prefix: "Bri-", origin: "celtic", x: 235, y: 278,
+        ar: { name: "بريتانيا (Brittany)", originLabel: "أصول كلتية", geoType: "ساحلية وشبه جزيرة", country: "فرنسا", desc: "إقليم تاريخي في شمال غرب فرنسا، اشتق اسمه من البريثونيين الكلتيين الذين هاجروا من بريطانيا العظمى في العصور الوسطى المبكرة." },
+        en: { name: "Brittany", originLabel: "Celtic Origins", geoType: "Coastal & Peninsula", country: "France", desc: "A historical region in northwestern France, named after the Celtic Britons who migrated from Great Britain in the Early Middle Ages." }
       },
-      {
-        id: 2,
-        name: "بريكنوكشير (Brecknockshire)",
-        prefix: "Br-",
-        origin: "celtic",
-        originLabel: "أصول كلتية",
-        geoType: "جبلية وداخلية",
-        country: "ويلز (المملكة المتحدة)",
-        x: 222, y: 212,
-        desc: "مقاطعة تاريخية في ويلز، يعود اسمها إلى الملك الكلتي الأسطوري بريكان (Brychan) مؤسس مملكة بريخينيوك."
+      { id: 2, prefix: "Br-", origin: "celtic", x: 222, y: 212,
+        ar: { name: "بريكنوكشير (Brecknockshire)", originLabel: "أصول كلتية", geoType: "جبلية وداخلية", country: "ويلز (المملكة المتحدة)", desc: "مقاطعة تاريخية في ويلز، يعود اسمها إلى الملك الكلتي الأسطوري بريكان (Brychan) مؤسس مملكة بريخينيوك." },
+        en: { name: "Brecknockshire", originLabel: "Celtic Origins", geoType: "Mountainous & Inland", country: "Wales (United Kingdom)", desc: "A historic county in Wales, named after the legendary Celtic king Brychan, founder of the Kingdom of Brycheiniog." }
       },
-      {
-        id: 3,
-        name: "أقاليم البرو التسعة (Broiou)",
-        prefix: "Bro-",
-        origin: "celtic",
-        originLabel: "أصول كلتية",
-        geoType: "ساحلية ونهرية",
-        country: "فرنسا (بريتاني)",
-        x: 222, y: 294,
-        desc: "كلمة (Bro) في اللغة البريتونية الكلتية تعني البلد أو الإقليم، وتشير إلى التقسيمات الأسقفية والتاريخية التسعة التقليدية لبريتاني."
+      { id: 3, prefix: "Bro-", origin: "celtic", x: 222, y: 294,
+        ar: { name: "أقاليم البرو التسعة (Broiou)", originLabel: "أصول كلتية", geoType: "ساحلية ونهرية", country: "فرنسا (بريتاني)", desc: "كلمة (Bro) في اللغة البريتونية الكلتية تعني البلد أو الإقليم، وتشير إلى التقسيمات الأسقفية والتاريخية التسعة التقليدية لبريتاني." },
+        en: { name: "The Nine Broiou (Bro)", originLabel: "Celtic Origins", geoType: "Coastal & Riverine", country: "France (Brittany)", desc: "The word 'Bro' in the Celtic Breton language means country or region, referring to the nine traditional dioceses and historic provinces of Brittany." }
       },
-      {
-        id: 4,
-        name: "دوقية برابانت (Brabant)",
-        prefix: "Bra-",
-        origin: "germanic",
-        originLabel: "أصول جرمانية",
-        geoType: "نهرية وسهلية",
-        country: "بلجيكا وهولندا",
-        x: 318, y: 245,
-        desc: "دوقية تاريخية في قلب البلدان المنخفضة، يشتق اسمها من الجذر الجرماني القديم (Bracha) ويعني الأرض المستصلحة أو المزروعة حديثا."
+      { id: 4, prefix: "Bra-", origin: "germanic", x: 318, y: 245,
+        ar: { name: "دوقية برابانت (Brabant)", originLabel: "أصول جرمانية", geoType: "نهرية وسهلية", country: "بلجيكا وهولندا", desc: "دوقية تاريخية في قلب البلدان المنخفضة، يشتق اسمها من الجذر الجرماني القديم (Bracha) ويعني الأرض المستصلحة أو المزروعة حديثا." },
+        en: { name: "Duchy of Brabant", originLabel: "Germanic Origins", geoType: "Riverine & Plains", country: "Belgium & Netherlands", desc: "A historic duchy in the heart of the Low Countries, whose name derives from the Old Germanic root 'Bracha' meaning newly cultivated land." }
       },
-      {
-        id: 5,
-        name: "مقاطعة بري (Brie)",
-        prefix: "Bri-",
-        origin: "celtic",
-        originLabel: "أصول كلتية",
-        geoType: "نهرية وداخلية",
-        country: "فرنسا",
-        x: 288, y: 282,
-        desc: "إقليم تاريخي شرق باريس بين نهري المارن والسين، يرتبط اسمه بالجذر الغالي الكلتي (Briga) الذي يعني المرتفع أو الهضبة."
+      { id: 5, prefix: "Bri-", origin: "celtic", x: 288, y: 282,
+        ar: { name: "مقاطعة بري (Brie)", originLabel: "أصول كلتية", geoType: "نهرية وداخلية", country: "فرنسا", desc: "إقليم تاريخي شرق باريس بين نهري المارن والسين، يرتبط اسمه بالجذر الغالي الكلتي (Briga) الذي يعني المرتفع أو الهضبة." },
+        en: { name: "Brie Region", originLabel: "Celtic Origins", geoType: "Riverine & Inland", country: "France", desc: "A historical region east of Paris between the Marne and Seine rivers, linked to the Gaulish Celtic root 'Briga' meaning hill or plateau." }
       },
-      {
-        id: 6,
-        name: "إقليم بريس (Bresse)",
-        prefix: "Br-",
-        origin: "celtic",
-        originLabel: "أصول كلتية",
-        geoType: "نهرية وداخلية",
-        country: "فرنسا",
-        x: 315, y: 315,
-        desc: "منطقة تاريخية تقع في شرق فرنسا، تعود جذور تسميتها إلى القبائل الكلتية الغالية القديمة في حوض نهر السون."
+      { id: 6, prefix: "Br-", origin: "celtic", x: 315, y: 315,
+        ar: { name: "إقليم بريس (Bresse)", originLabel: "أصول كلتية", geoType: "نهرية وداخلية", country: "فرنسا", desc: "منطقة تاريخية تقع في شرق فرنسا، تعود جذور تسميتها إلى القبائل الكلتية الغالية القديمة في حوض نهر السون." },
+        en: { name: "Bresse Region", originLabel: "Celtic Origins", geoType: "Riverine & Inland", country: "France", desc: "A historical area located in eastern France, tracing its name back to ancient Gaulish Celtic tribes in the Saône basin." }
       },
-      {
-        id: 7,
-        name: "دوقية براونشفايغ (Brunswick)",
-        prefix: "Bra-",
-        origin: "germanic",
-        originLabel: "أصول جرمانية",
-        geoType: "نهرية وداخلية",
-        country: "ألمانيا",
-        x: 385, y: 235,
-        desc: "دوقية ألمانية تاريخية، يعود اسمها إلى الجرمانية القديمة (Brunswik) أي مستوطنة برونو على ضفاف نهر أوكر."
+      { id: 7, prefix: "Bra-", origin: "germanic", x: 385, y: 235,
+        ar: { name: "دوقية براونشفايغ (Brunswick)", originLabel: "أصول جرمانية", geoType: "نهرية وداخلية", country: "ألمانيا", desc: "دوقية ألمانية تاريخية، يعود اسمها إلى الجرمانية القديمة (Brunswik) أي مستوطنة برونو على ضفاف نهر أوكر." },
+        en: { name: "Duchy of Brunswick", originLabel: "Germanic Origins", geoType: "Riverine & Inland", country: "Germany", desc: "A historical German duchy, named from Old Germanic 'Brunswik', meaning Bruno's settlement along the banks of the Oker River." }
       },
-      {
-        id: 8,
-        name: "براندنبورغ (Brandenburg)",
-        prefix: "Bra-",
-        origin: "slavic",
-        originLabel: "أصول سلافية وجرمانية",
-        geoType: "نهرية وبحيرات",
-        country: "ألمانيا",
-        x: 435, y: 222,
-        desc: "إقليم تاريخي محيط ببرلين، يرجح أن اسمه مشتق من الكلمة السلافية البولابية (Brenna) التي تعني المستنقع أو الأرض الغابية."
+      { id: 8, prefix: "Bra-", origin: "slavic", x: 435, y: 222,
+        ar: { name: "براندنبورغ (Brandenburg)", originLabel: "أصول سلافية وجرمانية", geoType: "نهرية وبحيرات", country: "ألمانيا", desc: "إقليم تاريخي محيط ببرلين، يرجح أن اسمه مشتق من الكلمة السلافية البولابية (Brenna) التي تعني المستنقع أو الأرض الغابية." },
+        en: { name: "Brandenburg", originLabel: "Slavic & Germanic Origins", geoType: "Riverine & Lakes", country: "Germany", desc: "A historical region surrounding Berlin, likely derived from the Polabian Slavic word 'Brenna' meaning marshland or forested ground." }
+      }
+    ];
+    const originColors = { celtic: "#27ae60", germanic: "#2980b9", slavic: "#d35400" };
+
+    const quizData = [
+      { correct: 1,
+        ar: { q: "ما هو التصنيف الجغرافي الأكثر انتشارا بين المناطق الـ 381 في أوروبا؟", options: ["المناطق الجبلية (78)", "المناطق النهرية (133)", "المناطق الساحلية (43)", "المناطق الجزرية (15)"], explanation: "تتصدر المناطق النهرية التوزيع بـ 133 منطقة، تليها المناطق الداخلية بـ 112 منطقة." },
+        en: { q: "Which geographic classification is most common among the 381 regions in Europe?", options: ["Mountain Regions (78)", "River Regions (133)", "Coastal Regions (43)", "Island Regions (15)"], explanation: "River regions lead the distribution with 133 regions, followed by inland regions with 112." }
+      },
+      { correct: 2,
+        ar: { q: "ماذا تعني البادئة الكلتية (Bro-) في أقاليم البرو التسعة في بريتاني؟", options: ["الجبل العالي", "النهر الكبير", "البلد أو الإقليم", "الغابة الكثيفة"], explanation: "تعني كلمة (Bro) في اللغة البريتونية الكلتية البلد أو الإقليم وتطلق على الأقاليم التاريخية التسعة." },
+        en: { q: "What does the Celtic prefix (Bro-) mean in the Nine Broiou of Brittany?", options: ["High Mountain", "Great River", "Country or Region", "Dense Forest"], explanation: "In the Celtic Breton language, 'Bro' means country or region and refers to Brittany's nine historic provinces." }
+      },
+      { correct: 0,
+        ar: { q: "إلى أي أصل لغوي يعود اسم دوقية برابانت (Brabant) التاريخية؟", options: ["الأصل الجرماني", "الأصل السلافي", "الأصل اللاتيني", "الأصل الإغريقي"], explanation: "يشتق اسم برابانت من الجذر الجرماني القديم (Bracha) الذي يشير إلى الأرض المستصلحة للزراعة." },
+        en: { q: "To which linguistic origin does the historic Duchy of Brabant belong?", options: ["Germanic Origin", "Slavic Origin", "Latin Origin", "Greek Origin"], explanation: "The name Brabant derives from the Old Germanic root 'Bracha', referring to reclaimed agricultural land." }
+      },
+      { correct: 2,
+        ar: { q: "كم يبلغ عدد المناطق الجزرية ضمن التصنيف الجغرافي للمناطق الأوروبية الـ 381؟", options: ["43 منطقة", "78 منطقة", "15 منطقة", "112 منطقة"], explanation: "تشكل المناطق الجزرية الفئة الأقل عددا بواقع 15 منطقة موزعة عبر الدول الأوروبية." },
+        en: { q: "How many island regions are included in the geographic classification of the 381 European regions?", options: ["43 regions", "78 regions", "15 regions", "112 regions"], explanation: "Island regions make up the smallest category with 15 regions distributed across European countries." }
+      },
+      { correct: 1,
+        ar: { q: "أين تقع مقاطعة بريكنوكشير (Brecknockshire) التاريخية ذات الأصول الكلتية؟", options: ["شرق ألمانيا", "ويلز (المملكة المتحدة)", "شمال إيطاليا", "جنوب بولندا"], explanation: "تقع بريكنوكشير في ويلز، وسميت نسبة إلى الملك الكلتي بريكان." },
+        en: { q: "Where is the historic Celtic county of Brecknockshire located?", options: ["Eastern Germany", "Wales (United Kingdom)", "Northern Italy", "Southern Poland"], explanation: "Brecknockshire is located in Wales and was named after the Celtic King Brychan." }
+      },
+      { correct: 1,
+        ar: { q: "ما الأصل اللغوي المرجح لتسمية إقليم براندنبورغ (Brandenburg) المحيط ببرلين؟", options: ["أصل كلتي خالص", "أصل سلافي بولابي", "أصل إسكندنافي", "أصل روماني"], explanation: "يرتبط الاسم بالكلمة السلافية البولابية (Brenna) التي كانت تصف طبيعة الأرض الرطبة والغابات." },
+        en: { q: "What is the likely linguistic origin of the name Brandenburg surrounding Berlin?", options: ["Pure Celtic origin", "Polabian Slavic origin", "Scandinavian origin", "Roman origin"], explanation: "The name is linked to the Polabian Slavic word 'Brenna', describing wetland and forested terrain." }
       }
     ];
 
-    const originColors = {
-      celtic: "#27ae60",
-      germanic: "#2980b9",
-      slavic: "#d35400"
-    };
+    let currentLang = localStorage.getItem('eu_map_lang') || 'ar';
+    let currentFilter = 'all';
+    let selectedRegionObj = null;
+    let currentQ = 0;
+    let score = 0;
+    let answeredCurrent = false;
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('eu_map_lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('page-title').textContent = uiText[lang].page_title;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (uiText[lang][key]) el.textContent = uiText[lang][key];
+      });
+
+      renderApp(currentFilter);
+
+      if (selectedRegionObj) {
+        selectRegion(selectedRegionObj, false);
+      } else {
+        document.getElementById('detail-title').textContent = uiText[lang].detail_init_title;
+        document.getElementById('detail-badge').textContent = uiText[lang].detail_init_badge;
+        document.getElementById('detail-desc').textContent = uiText[lang].detail_init_desc;
+      }
+
+      if (document.getElementById('quiz-result').style.display === 'block') {
+        showResults();
+      } else {
+        loadQuestion();
+      }
+    }
 
     function renderApp(filter = 'all') {
+      currentFilter = filter;
       const pinsContainer = document.getElementById('map-pins');
       const cardsContainer = document.getElementById('regions-container');
       pinsContainer.innerHTML = '';
       cardsContainer.innerHTML = '';
 
       const filtered = filter === 'all' ? regionsData : regionsData.filter(r => r.origin === filter);
+      const t = uiText[currentLang];
 
       filtered.forEach(region => {
-        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        const rInfo = region[currentLang];
+        const g = document.createElementNS(svgNS, "g");
         g.setAttribute("class", "pin-group");
-        g.onclick = () => selectRegion(region);
+        g.onclick = () => selectRegion(region, true);
 
-        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        const circle = document.createElementNS(svgNS, "circle");
         circle.setAttribute("cx", region.x);
         circle.setAttribute("cy", region.y);
         circle.setAttribute("r", "9");
@@ -597,7 +345,7 @@
         circle.setAttribute("stroke", "#fff");
         circle.setAttribute("stroke-width", "2.5");
 
-        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        const text = document.createElementNS(svgNS, "text");
         text.setAttribute("x", region.x);
         text.setAttribute("y", region.y - 13);
         text.setAttribute("class", "pin-label");
@@ -610,23 +358,22 @@
         const card = document.createElement('div');
         card.className = 'region-card';
         card.style.borderTopColor = originColors[region.origin];
-        card.onclick = () => selectRegion(region);
-        card.innerHTML = `
-          <h4>${region.name} (${region.prefix})</h4>
-          <p><strong>الأصل:</strong> ${region.originLabel} | <strong>الدولة:</strong> ${region.country}</p>
-          <p><strong>الطبيعة:</strong> ${region.geoType}</p>
-        `;
+        card.onclick = () => selectRegion(region, true);
+        card.innerHTML = `<h4>${rInfo.name} (${region.prefix})</h4><p><strong>${t.lbl_origin}</strong> ${rInfo.originLabel} | <strong>${t.lbl_country}</strong> ${rInfo.country}</p><p><strong>${t.lbl_nature}</strong> ${rInfo.geoType}</p>`;
         cardsContainer.appendChild(card);
       });
     }
 
-    function selectRegion(region) {
-      document.getElementById('detail-title').textContent = `${region.name} (${region.prefix})`;
+    function selectRegion(region, shouldScroll = true) {
+      selectedRegionObj = region;
+      const rInfo = region[currentLang];
+      const t = uiText[currentLang];
+      document.getElementById('detail-title').textContent = `${rInfo.name} (${region.prefix})`;
       const badge = document.getElementById('detail-badge');
-      badge.textContent = region.originLabel;
+      badge.textContent = rInfo.originLabel;
       badge.style.background = originColors[region.origin];
-      document.getElementById('detail-desc').innerHTML = `<strong>الدولة الحالية:</strong> ${region.country} &bull; <strong>التصنيف الجغرافي:</strong> ${region.geoType}<br>${region.desc}`;
-      document.getElementById('detail-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('detail-desc').innerHTML = `<strong>${t.lbl_curr_country}</strong> ${rInfo.country} &bull; <strong>${t.lbl_geo_class}</strong> ${rInfo.geoType}<br>${rInfo.desc}`;
+      if (shouldScroll) document.getElementById('detail-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function filterRegions(origin, btn) {
@@ -642,85 +389,44 @@
       btn.classList.add('active');
     }
 
-    const quizData = [
-      {
-        q: "ما هو التصنيف الجغرافي الأكثر انتشارا بين المناطق الـ 381 في أوروبا؟",
-        options: ["المناطق الجبلية (78)", "المناطق النهرية (133)", "المناطق الساحلية (43)", "المناطق الجزرية (15)"],
-        correct: 1,
-        explanation: "تتصدر المناطق النهرية التوزيع بـ 133 منطقة، تليها المناطق الداخلية بـ 112 منطقة."
-      },
-      {
-        q: "ماذا تعني البادئة الكلتية (Bro-) في أقاليم البرو التسعة في بريتاني؟",
-        options: ["الجبل العالي", "النهر الكبير", "البلد أو الإقليم", "الغابة الكثيفة"],
-        correct: 2,
-        explanation: "تعني كلمة (Bro) في اللغة البريتونية الكلتية البلد أو الإقليم وتطلق على الأقاليم التاريخية التسعة."
-      },
-      {
-        q: "إلى أي أصل لغوي يعود اسم دوقية برابانت (Brabant) التاريخية؟",
-        options: ["الأصل الجرماني", "الأصل السلافي", "الأصل اللاتيني", "الأصل الإغريقي"],
-        correct: 0,
-        explanation: "يشتق اسم برابانت من الجذر الجرماني القديم (Bracha) الذي يشير إلى الأرض المستصلحة للزراعة."
-      },
-      {
-        q: "كم يبلغ عدد المناطق الجزرية ضمن التصنيف الجغرافي للمناطق الأوروبية الـ 381؟",
-        options: ["43 منطقة", "78 منطقة", "15 منطقة", "112 منطقة"],
-        correct: 2,
-        explanation: "تشكل المناطق الجزرية الفئة الأقل عددا بواقع 15 منطقة موزعة عبر الدول الأوروبية."
-      },
-      {
-        q: "أين تقع مقاطعة بريكنوكشير (Brecknockshire) التاريخية ذات الأصول الكلتية؟",
-        options: ["شرق ألمانيا", "ويلز (المملكة المتحدة)", "شمال إيطاليا", "جنوب بولندا"],
-        correct: 1,
-        explanation: "تقع بريكنوكشير في ويلز، وسميت نسبة إلى الملك الكلتي بريكان."
-      },
-      {
-        q: "ما الأصل اللغوي المرجح لتسمية إقليم براندنبورغ (Brandenburg) المحيط ببرلين؟",
-        options: ["أصل كلتي خالص", "أصل سلافي بولابي", "أصل إسكندنافي", "أصل روماني"],
-        correct: 1,
-        explanation: "يرتبط الاسم بالكلمة السلافية البولابية (Brenna) التي كانت تصف طبيعة الأرض الرطبة والغابات."
-      }
-    ];
-
-    let currentQ = 0;
-    let score = 0;
-
     function loadQuestion() {
-      const data = quizData[currentQ];
-      document.getElementById('q-progress').textContent = `السؤال ${currentQ + 1} من ${quizData.length}`;
-      document.getElementById('q-score').textContent = `النقاط: ${score}`;
+      answeredCurrent = false;
+      const qObj = quizData[currentQ];
+      const data = qObj[currentLang];
+      document.getElementById('q-progress').textContent = (currentLang === 'ar') ? `السؤال ${currentQ + 1} من ${quizData.length}` : `Question ${currentQ + 1} of ${quizData.length}`;
+      document.getElementById('q-score').textContent = (currentLang === 'ar') ? `النقاط: ${score}` : `Score: ${score}`;
       document.getElementById('q-text').textContent = data.q;
-
       const optionsDiv = document.getElementById('q-options');
       optionsDiv.innerHTML = '';
       document.getElementById('q-feedback').style.display = 'none';
-      document.getElementById('q-next').style.display = 'none';
+      const nextBtn = document.getElementById('q-next');
+      nextBtn.style.display = 'none';
+      nextBtn.textContent = (currentQ === quizData.length - 1) ? uiText[currentLang].btn_finish : uiText[currentLang].btn_next;
 
-      data.options.forEach((opt, idx) => {
+      data.options.forEach((optText, idx) => {
         const btn = document.createElement('button');
         btn.className = 'option-btn';
-        btn.textContent = opt;
+        btn.textContent = optText;
         btn.onclick = () => checkAnswer(idx, btn);
         optionsDiv.appendChild(btn);
       });
     }
 
     function checkAnswer(selectedIdx, btn) {
-      const data = quizData[currentQ];
-      const buttons = document.querySelectorAll('.option-btn');
-      buttons.forEach(b => b.disabled = true);
-
-      const feedback = document.getElementById('q-feedback');
-      if (selectedIdx === data.correct) {
-        btn.classList.add('correct');
-        score++;
-        document.getElementById('q-score').textContent = `النقاط: ${score}`;
-        feedback.innerHTML = `✅ <strong>إجابة صحيحة!</strong> ${data.explanation}`;
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const qObj = quizData[currentQ];
+      const data = qObj[currentLang];
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(b => b.disabled = true);
+        document.getElementById('q-score').textContent = (currentLang === 'ar') ? `النقاط: ${score}` : `Score: ${score}`;
       } else {
         btn.classList.add('wrong');
-        buttons[data.correct].classList.add('correct');
-        feedback.innerHTML = `❌ <strong>إجابة غير صحيحة.</strong> ${data.explanation}`;
+        allBtns[qObj.correct].classList.add('correct');
       }
 
+      const feedback = document.getElementById('q-feedback');
+      feedback.textContent = data.explanation;
       feedback.style.display = 'block';
       document.getElementById('q-next').style.display = 'block';
     }
@@ -730,24 +436,32 @@
       if (currentQ < quizData.length) {
         loadQuestion();
       } else {
-        document.getElementById('quiz-content').style.display = 'none';
-        document.getElementById('quiz-result').style.display = 'block';
-        document.getElementById('final-score').textContent = `${score}/${quizData.length}`;
-        const msg = score >= 5 ? "ممتاز! لديك معرفة رائعة بالجغرافيا التاريخية وأصول التسميات الأوروبية." : "جيد جدا! يمكنك استكشاف الخريطة مجددا لمراجعة تفاصيل الأقاليم.";
-        document.getElementById('result-msg').textContent = msg;
+        showResults();
       }
+    }
+
+    function showResults() {
+      document.getElementById('quiz-content').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'block';
+      document.getElementById('final-score').textContent = `${score}/${quizData.length}`;
+      const msg = document.getElementById('result-msg');
+      msg.textContent = (currentLang === 'ar')
+        ? (score >= 5 ? "إلمام ممتاز بالأصول اللغوية والجغرافية لأقاليم أوروبا!" : "نتيجة جيدة! يمكنك استكشاف الخريطة التفاعلية لمراجعة تفاصيل الأقاليم.")
+        : (score >= 5 ? "Excellent mastery of the linguistic and geographic origins of European regions!" : "Good job! You can explore the interactive map to review the region details.");
     }
 
     function restartQuiz() {
       currentQ = 0;
       score = 0;
-      document.getElementById('quiz-content').style.display = 'block';
       document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-content').style.display = 'block';
       loadQuestion();
     }
 
-    renderApp();
-    loadQuestion();
-  </script>
+    setLanguage(currentLang);
+
+        </script>
 </body>
 </html>
+
+    
