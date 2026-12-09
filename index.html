@@ -118,12 +118,12 @@
         </div>
       </div>
 
-      <div class="info-panel" id="detail-panel">
+            <div class="info-panel" id="detail-panel">
         <h3>
-          <span id="detail-title" data-i18n="detail_init_title">اختر إقليماً من الخريطة أو البطاقات أدناه</span>
-          <span class="badge" id="detail-badge" data-i18n="detail_init_badge">دليل تفاعلي</span>
+          <span id="detail-title">اختر إقليماً من الخريطة أو البطاقات أدناه</span>
+          <span class="badge" id="detail-badge">دليل تفاعلي</span>
         </h3>
-        <p id="detail-desc" data-i18n="detail_init_desc">انقر على أي نقطة ملونة في الخريطة لاستكشاف أصل التسمية (Br-, Bra-, Bri-, Bro-)، والتصنيف الجغرافي، والدولة الحالية للإقليم.</p>
+        <p id="detail-desc">انقر على أي نقطة ملونة في الخريطة لاستكشاف أصل التسمية (Br-, Bra-, Bri-, Bro-)، والتصنيف الجغرافي، والدولة الحالية للإقليم.</p>
       </div>
 
       <div class="regions-grid" id="regions-container"></div>
@@ -139,7 +139,7 @@
           <div class="question-text" id="q-text"></div>
           <div class="options-list" id="q-options"></div>
           <div class="feedback" id="q-feedback"></div>
-          <button class="next-btn" id="q-next" onclick="nextQuestion()" data-i18n="btn_next">السؤال التالي ⬅️</button>
+          <button class="next-btn" id="q-next" onclick="nextQuestion()">السؤال التالي ⬅️</button>
         </div>
 
         <div class="result-screen" id="quiz-result">
@@ -254,11 +254,13 @@
         en: { name: "Brandenburg", originLabel: "Slavic & Germanic Origins", geoType: "Riverine & Lakes", country: "Germany", desc: "A historical region surrounding Berlin, likely derived from the Polabian Slavic word 'Brenna' meaning marshland or forested ground." }
       }
     ];
+
     const originColors = { celtic: "#27ae60", germanic: "#2980b9", slavic: "#d35400" };
 
     const quizData = [
       { correct: 1,
         ar: { q: "ما هو التصنيف الجغرافي الأكثر انتشارا بين المناطق الـ 381 في أوروبا؟", options: ["المناطق الجبلية (78)", "المناطق النهرية (133)", "المناطق الساحلية (43)", "المناطق الجزرية (15)"], explanation: "تتصدر المناطق النهرية التوزيع بـ 133 منطقة، تليها المناطق الداخلية بـ 112 منطقة." },
+
         en: { q: "Which geographic classification is most common among the 381 regions in Europe?", options: ["Mountain Regions (78)", "River Regions (133)", "Coastal Regions (43)", "Island Regions (15)"], explanation: "River regions lead the distribution with 133 regions, followed by inland regions with 112." }
       },
       { correct: 2,
@@ -419,6 +421,10 @@
       const data = qObj[currentLang];
       const allBtns = document.querySelectorAll('.option-btn');
       allBtns.forEach(b => b.disabled = true);
+
+      if (selectedIdx === qObj.correct) {
+        btn.classList.add('correct');
+        score++;
         document.getElementById('q-score').textContent = (currentLang === 'ar') ? `النقاط: ${score}` : `Score: ${score}`;
       } else {
         btn.classList.add('wrong');
@@ -433,7 +439,8 @@
 
     function nextQuestion() {
       currentQ++;
-      if (currentQ < quizData.length) {
+
+          if (currentQ < quizData.length) {
         loadQuestion();
       } else {
         showResults();
@@ -459,9 +466,7 @@
     }
 
     setLanguage(currentLang);
-
-        </script>
+  </script>
 </body>
 </html>
 
-    
