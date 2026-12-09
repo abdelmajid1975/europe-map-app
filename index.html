@@ -128,6 +128,21 @@
 
       <div class="regions-grid" id="regions-container"></div>
     </div>
+      <div id="directory-wrapper" style="margin-top: 25px; background: #fff; padding: 18px; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.08);">
+        <h3 id="dir-heading" style="color: #2c3e50; margin-bottom: 12px;">📚 الدليل الشامل للمناطق الأوروبية (381 منطقة عبر 46 دولة)</h3>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+          <input type="text" id="dir-search" oninput="renderDirectory381()" placeholder="ابحث باسم المنطقة أو الدولة..." style="flex: 2; min-width: 200px; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem;">
+          <select id="dir-prefix" onchange="renderDirectory381()" style="flex: 1; min-width: 140px; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem;">
+            <option value="all">كل البادئات (381)</option>
+            <option value="Br-">Br- (141)</option>
+            <option value="Bra-">Bra- (97)</option>
+            <option value="Bri-">Bri- (70)</option>
+            <option value="Bro-">Bro- (73)</option>
+          </select>
+        </div>
+        <div id="dir-count" style="font-size: 0.85rem; color: #636e72; margin-bottom: 10px;"></div>
+        <div id="dir-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; max-height: 450px; overflow-y: auto; padding: 4px;"></div>
+      </div>
 
     <div id="quiz-tab" class="section">
       <div class="quiz-box">
@@ -466,7 +481,55 @@
     }
 
     setLanguage(currentLang);
+  
+    const geoMapAr = {
+      "Riverine": "نهرية",
+      "Mountainous": "جبلية",
+      "Inland": "داخلية",
+      "Coastal": "ساحلية",
+      "Insular": "جزرية"
+    };
+
+    function renderDirectory381() {
+      if (typeof fullDirectory381 === 'undefined') return;
+      const q = (document.getElementById('dir-search').value || '').toLowerCase().trim();
+      const pref = document.getElementById('dir-prefix').value;
+      const listDiv = document.getElementById('dir-list');
+      const countDiv = document.getElementById('dir-count');
+
+      document.getElementById('dir-heading').textContent = (currentLang === 'ar')
+        ? "📚 الدليل الشامل للمناطق الأوروبية (381 منطقة عبر 46 دولة)"
+        : "📚 Complete European Regions Directory (381 Regions Across 46 Countries)";
+      document.getElementById('dir-search').placeholder = (currentLang === 'ar')
+        ? "ابحث باسم المنطقة أو الدولة (مثال: France, Brest)..."
+        : "Search by region or country (e.g., France, Brest)...";
+
+      const filtered = fullDirectory381.filter(item => {
+        const matchPref = (pref === 'all') || (item[3] === pref);
+        const matchQuery = !q || item[1].toLowerCase().includes(q) || item[2].toLowerCase().includes(q);
+        return matchPref && matchQuery;
+      });
+
+      countDiv.textContent = (currentLang === 'ar')
+        ? `النتائج المعروضة: ${filtered.length} من أصل 381 منطقة`
+        : `Showing ${filtered.length} of 381 regions`;
+
+      listDiv.innerHTML = filtered.map(item => {
+        const geoLabel = (currentLang === 'ar') ? (geoMapAr[item[4]] || item[4]) : item[4];
+        return `<div style="background:#f8fafc; border:1px solid #e2e8f0; border-inline-start:4px solid #2c3e50; padding:10px; border-radius:8px;">
+          <div style="font-weight:bold; color:#1e293b;">#${item[0]} ${item[1]} <span style="background:#e2e8f0; padding:2px 6px; border-radius:6px; font-size:0.8em;">${item[3]}</span></div>
+          <div style="font-size:0.83rem; color:#475569; margin-top:4px;">🌍 ${item[2]} &bull; 🧭 ${geoLabel}</div>
+        </div>`;
+      }).join('');
+    }
+
+    const origSetLang = setLanguage;
+    setLanguage = function(lang) {
+      origSetLang(lang);
+      renderDirectory381();
+    };
   </script>
+  <script src="regions.js"></script>
+  <script>renderDirectory381();</script>
 </body>
 </html>
-
